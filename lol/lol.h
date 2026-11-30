@@ -13,6 +13,7 @@ struct Hero {
 struct Item {
     string itemName;
     string itemType;
+    bool itemPassive;
     int harga;
 };
 
@@ -29,7 +30,7 @@ struct elmItem {
 
 struct elmHero {
     Hero info;
-    adrHero next;
+    adrHero nextHero;
     adrItem nextItem;
     adrItem listItem;
 };
@@ -42,22 +43,29 @@ struct ListItem {
     adrItem first;
 };
 
-
 void createListHero(ListHero &L);
-void createListItem (ListItem &I);
-adrHero createElmHero(string name,string role,string type);
-adrItem createElmItem(string name,string itemType,int harga);
+void createListItem(ListItem &I);
+adrHero createElmHero(string name, string role, string type);
+adrItem createElmItem(string name, string itemType, bool passive, int harga);
+
 bool isEmpty(ListHero L);
 bool isEmptyItem(adrHero p);
 bool isFullItem(adrHero H);
-void insertHero(ListHero &L, adrHero P);
+
+void insertLastHero(ListHero &L, adrHero P);
 void deleteHeroByName(ListHero &L, string heroName);
 adrHero findHero(ListHero L, string heroName);
+
 void insertLastCatalogItem(ListItem &katalog, adrItem p);
+adrItem findCatalogItemByNo(ListItem katalog, int nomor);
+void showCatalog(ListItem katalog);
+bool beliItem(ListItem katalog, adrHero H, int nomor);
+
 void insertLastItem(adrHero H, adrItem P);
 void deleteItemByName(adrHero H, string itemName);
 adrItem findItem(adrHero H, string itemName);
 int countItem(adrHero H);
-void showCatalog(adrItem catalogHead);
+
 void showAll(ListHero L);
-#endif // LOL_H_INCLUDED
+
+#endif
