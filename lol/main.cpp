@@ -5,14 +5,28 @@ using namespace std;
 
 int main() {
     ListHero L;
-    createList(L);
+    ListItem I;
+    createListHero(L);
+    createListItem(I);
+
+    insertLastCatalogItem(I, createElmItem("PlatedSteelCaps", "Defense", 1200));
+    insertLastCatalogItem(I, createElmItem("BlackCleaver", "Attack", 3000));
+    insertLastCatalogItem(I, createElmItem("DeadMan'sPlate", "Defense", 2800));
+    insertLastCatalogItem(I, createElmItem("TheCollector", "AttackCritical", 3000));
+    insertLastCatalogItem(I, createElmItem("BootOfDynamism", "MoveSpeed", 1200));
 
     adrHero garen  = createElmHero("Garen", "Tank/Fighter", "Mele");
+    garen->listItem = I.first;
+
     adrHero aatrox = createElmHero("Aatrox", "Fighter", "Mele");
+    aatrox->listItem = I.first;
+
     adrHero jhin   = createElmHero("Jhin", "Marksman", "Range");
-    insertLastHero(L, garen);
-    insertLastHero(L, aatrox);
-    insertLastHero(L, jhin);
+    jhin->listItem = I.first;
+
+    insertHero(L, garen);
+    insertHero(L, aatrox);
+    insertHero(L, jhin);
 
     insertLastItem(garen, createElmItem("PlatedSteelCaps", "Defense", 1200));
     insertLastItem(garen, createElmItem("BlackCleaver", "Attack", 3000));
@@ -44,7 +58,10 @@ int main() {
             cin >> role;
             cout << "Mele/Range: ";
             cin >> tipeSerangan;
-            insertLastHero(L, createElmHero(namaHero, role, tipeSerangan));
+
+            adrHero baru = createElmHero(namaHero, role, tipeSerangan);
+            baru->listItem = I.first;
+            insertHero(L, baru);
             cout << "Hero ditambahkan." << endl;
 
         } else if (pilih == 2) {

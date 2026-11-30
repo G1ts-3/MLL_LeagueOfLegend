@@ -3,8 +3,11 @@
 
 using namespace std;
 
-void createList(ListHero &L){
+void createListHero(ListHero &L){
     L.first = nullptr;
+}
+void createListItem(ListItem &I) {
+    I.first = nullptr;
 }
 adrHero createElmHero(string name,string role,string type){
     adrHero P = new elmHero;
@@ -13,6 +16,7 @@ adrHero createElmHero(string name,string role,string type){
     P->info.attackType = type;
     P->next = nullptr;
     P->nextItem = nullptr;
+    P->listItem = nullptr;
     return P;
 }
 adrItem createElmItem(string name,string itemType,int harga){
@@ -32,15 +36,12 @@ bool isEmptyItem(adrHero p) {
 bool isFullItem(adrHero H) {
     return countItem(H) >= 6;
 }
-void insertLastHero(ListHero &L, adrHero P){
+void insertHero(ListHero &L, adrHero P){
     if (isEmpty(L)) {
         L.first = P;
     } else {
-        adrHero Q = L.first;
-        while (Q->next != nullptr) {
-            Q = Q->next;
-        }
-        Q->next = P;
+        P->next = L.first;
+        L.first = P;
     }
 }
 adrHero findHero(ListHero L, string heroName){
@@ -77,6 +78,18 @@ void deleteHeroByName(ListHero &L, string heroName) {
         cout << "Hero dan item-nya dihapus." << endl;
     }
 }
+void insertLastCatalogItem(ListItem &katalog, adrItem p) {
+    if(katalog.first == nullptr) {
+        katalog.first = p;
+    } else {
+        adrItem q = katalog.first;
+        while(q->next != nullptr) {
+            q = q->next;
+        }
+        q->next = p;
+    }
+}
+
 void insertLastItem(adrHero H, adrItem P) {
     if (isFullItem(H)) {
         cout << "Slot item penuh (maks 6)." << endl;
@@ -129,6 +142,18 @@ int countItem(adrHero H) {
         Q = Q->next;
     }
     return n;
+}
+void showCatalog(adrItem catalogHead) {
+    cout << "==== ITEM SHOP ====" << endl;
+    adrItem q = catalogHead;
+    while(q != nullptr) {
+        cout << "[" << q->info.itemName << " | " << q->info.itemType << " | " << q->info.harga << "G]";
+        if(q->next == nullptr) {
+            cout << " -> ";
+        }
+        q = q->next;
+    }
+    cout << " -> Nil" << endl;
 }
 void showAll(ListHero L){
     if (isEmpty(L)) {
