@@ -192,13 +192,42 @@ int countItem(adrHero H) {
     return n;
 }
 
+int countActiveItem(adrHero H) {
+    int n = 0;
+    adrItem Q = H->nextItem;
+
+    while (Q != nullptr) {
+        if (Q->info.itemPassive == false) {
+            n++;
+        }
+        Q = Q->next;
+    }
+
+    return n;
+}
+
 bool beliItem(ListItem katalog, adrHero H, int nomor) {
     adrItem src = findCatalogItemByNo(katalog, nomor);
     if (src == nullptr) {
+        cout << "Nomor item tidak ada di shop." << endl;
         return false;
     }
-    insertLastItem(H, createElmItem(src->info.itemName, src->info.itemType,
-                                    src->info.itemPassive, src->info.harga));
+
+    if (isFullItem(H)) {
+        cout << "Slot Item Penuh (Maks 6 dawgs)." << endl;
+        return false;
+    }
+
+    if (src->info.itemPassive == false) {
+        if(countActiveItem(H) >= 1) {
+            cout << "Heros sudah memilki 1 item active! (maks 1 item active)" << endl;
+            return false;
+        }
+    }
+
+    adrItem baru = createElmItem(src->info.itemName, src->info.itemType, src->info.itemPassive, src->info.harga);
+
+    insertLastItem(H, baru);
     return true;
 }
 

@@ -59,6 +59,7 @@ adrHero findHero(ListHero L, string heroName);
 void insertLastCatalogItem(ListItem &katalog, adrItem p);
 adrItem findCatalogItemByNo(ListItem katalog, int nomor);
 void showCatalog(ListItem katalog);
+int countActiveItem(adrHero H);
 bool beliItem(ListItem katalog, adrHero H, int nomor);
 
 void insertLastItem(adrHero H, adrItem P);

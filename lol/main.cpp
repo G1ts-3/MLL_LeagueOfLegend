@@ -9,11 +9,12 @@ int main() {
     createListItem(I);
 
     insertLastCatalogItem(I, createElmItem("PlatedSteelCaps", "Defense",        true,  1200));
-    insertLastCatalogItem(I, createElmItem("BlackCleaver",    "Attack",         false, 3000));
+    insertLastCatalogItem(I, createElmItem("BlackCleaver",    "Attack",         true, 3000));
     insertLastCatalogItem(I, createElmItem("Stridebreaker",   "Attack",         false, 3300));
-    insertLastCatalogItem(I, createElmItem("DeadMan'sPlate",  "Defense",        false, 2800));
+    insertLastCatalogItem(I, createElmItem("DeadMan'sPlate",  "Defense",        true, 2800));
     insertLastCatalogItem(I, createElmItem("TheCollector",    "Attack Crit",    true,  3000));
     insertLastCatalogItem(I, createElmItem("BootOfDynamism",  "Move Speed",     true,  1200));
+    insertLastCatalogItem(I, createElmItem("CuicksilverSash", "Defense", false, 1300));
 
     adrHero garen  = createElmHero("Garen",  "Tank/Fighter", "Mele");
     adrHero aatrox = createElmHero("Aatrox", "Fighter",      "Mele");
@@ -29,7 +30,7 @@ int main() {
 
     insertLastItem(garen, createElmItem("PlatedSteelCaps", "Defense",     true,  1200));
     insertLastItem(garen, createElmItem("Stridebreaker",   "Attack",      false, 3300));
-    insertLastItem(garen, createElmItem("DeadMan'sPlate",  "Defense",     false, 2800));
+    insertLastItem(garen, createElmItem("DeadMan'sPlate",  "Defense",     true, 2800));
     insertLastItem(jhin,  createElmItem("TheCollector",    "Attack Crit", true,  3000));
     insertLastItem(jhin,  createElmItem("BootOfDynamism",  "Move Speed",  true,  1200));
 
@@ -73,9 +74,7 @@ int main() {
                 showCatalog(I);
                 cout << "Pilih nomor item: ";
                 cin >> nomorItem;
-                if (!beliItem(I, H, nomorItem)) {
-                    cout << "Nomor item tidak ada di shop." << endl;
-                } else {
+                if (beliItem(I, H, nomorItem)) {
                     cout << "Item berhasil di tambahkan."<< endl;
                     cout << "Jumlah item " << H->info.heroName << " sekarang: "
                          << countItem(H) << endl;
