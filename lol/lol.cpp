@@ -216,7 +216,7 @@ bool equipItem(ListItem catalog, adrHero H, string itemName) {
 }
 
 void showItemHero(adrHero H) {
-    cout << "\t\t==== ITEM " << H->info.heroName << " ====" << endl;
+    cout << "\t\t==== Item " << H->info.heroName << " ====" << endl;
     cout << "Nama Item\tHarga\tPassive\tTipe" << endl;
     adrItem Q = H->nextItem;
     while (Q != nullptr) {
@@ -244,6 +244,7 @@ void showHeroByName(ListHero L, string heroName) {
         if (isEmptyItem(H)) {
             cout << "(belum ada item)" << endl;
         } else {
+            cout<<endl;
             showItemHero(H);
         }
     }
