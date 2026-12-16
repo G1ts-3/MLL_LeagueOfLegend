@@ -104,26 +104,23 @@ void insertLastCatalogItem(ListItem &katalog, adrItem p) {
     }
 }
 
-adrItem findCatalogItemByNo(ListItem katalog, int nomor) {
+adrItem findCatalogItem(ListItem katalog, string itemName) {
     adrItem q = katalog.first;
-    int no = 1;
     while (q != nullptr) {
-        if (no == nomor) {
+        if (q->info.itemName == itemName) {
             return q;
         }
         q = q->next;
-        no++;
     }
     return nullptr;
 }
 
 void showCatalog(ListItem katalog) {
-    cout << "\t\t==== ITEM SHOP ====" << endl;
-    cout << "No\tNama Item\tHarga\tPassive\tTipe" << endl;
+    cout << "\t\t==== LIST ITEM ====" << endl;
+    cout << "Nama Item\tHarga\tPassive\tTipe" << endl;
     adrItem q = katalog.first;
-    int no = 1;
     while (q != nullptr) {
-        cout << no << "\t" << q->info.itemName << "\t" << q->info.harga << "G\t";
+        cout << q->info.itemName << "\t" << q->info.harga << "G\t";
         if (q->info.itemPassive) {
             cout << "true\t";
         } else {
@@ -131,7 +128,6 @@ void showCatalog(ListItem katalog) {
         }
         cout << q->info.itemType << endl;
         q = q->next;
-        no++;
     }
 }
 
@@ -178,7 +174,7 @@ void deleteItemByName(adrHero H, string itemName) {
             prec->next = target->next;
         }
         delete target;
-        cout << "Item terjual." << endl;
+        cout << "Item dilepas." << endl;
     }
 }
 
@@ -195,45 +191,53 @@ int countItem(adrHero H) {
 int countActiveItem(adrHero H) {
     int n = 0;
     adrItem Q = H->nextItem;
-
     while (Q != nullptr) {
         if (Q->info.itemPassive == false) {
             n++;
         }
         Q = Q->next;
     }
-
     return n;
 }
 
-bool beliItem(ListItem katalog, adrHero H, int nomor) {
-    adrItem src = findCatalogItemByNo(katalog, nomor);
+bool pasangItem(ListItem katalog, adrHero H, string itemName) {
+    adrItem src = findCatalogItem(katalog, itemName);
     if (src == nullptr) {
-        cout << "Nomor item tidak ada di shop." << endl;
+        cout << "Item tidak ada di katalog." << endl;
         return false;
     }
-
-    if (isFullItem(H)) {
-        cout << "Slot Item Penuh (Maks 6 dawgs)." << endl;
+    if (src->info.itemPassive == false && countActiveItem(H) >= 1) {
+        cout << "Hero sudah memiliki 1 item active (maks 1 item active)." << endl;
         return false;
     }
-
-    if (src->info.itemPassive == false) {
-        if(countActiveItem(H) >= 1) {
-            cout << "Heros sudah memilki 1 item active! (maks 1 item active)" << endl;
-            return false;
-        }
-    }
-
-    adrItem baru = createElmItem(src->info.itemName, src->info.itemType, src->info.itemPassive, src->info.harga);
-
-    insertLastItem(H, baru);
+    insertLastItem(H, createElmItem(src->info.itemName, src->info.itemType,
+                                    src->info.itemPassive, src->info.harga));
     return true;
 }
 
+void showItemHero(adrHero H) {
+    cout << "\t\t==== ITEM " << H->info.heroName << " ====" << endl;
+    cout << "Nama Item\tHarga\tPassive\tTipe" << endl;
+    adrItem q = H->nextItem;
+    while (q != nullptr) {
+        cout << q->info.itemName << "\t" << q->info.harga << "G\t";
+        if (q->info.itemPassive) {
+            cout << "true\t";
+        } else {
+            cout << "false\t";
+        }
+        cout << q->info.itemType << endl;
+        q = q->next;
+    }
+    if (isEmptyItem(H)) {
+        cout << "(belum ada item)" << endl;
+    }
+}
+
+
 void showAll(ListHero L) {
     if (isEmpty(L)) {
-        cout << "Armory masih kosong." << endl;
+        cout << "MLL masih kosong." << endl;
         return;
     }
     adrHero P = L.first;

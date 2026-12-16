@@ -57,15 +57,16 @@ void deleteHeroByName(ListHero &L, string heroName);
 adrHero findHero(ListHero L, string heroName);
 
 void insertLastCatalogItem(ListItem &katalog, adrItem p);
-adrItem findCatalogItemByNo(ListItem katalog, int nomor);
+adrItem findCatalogItem(ListItem katalog, string itemName);
 void showCatalog(ListItem katalog);
-int countActiveItem(adrHero H);
-bool beliItem(ListItem katalog, adrHero H, int nomor);
+bool pasangItem(ListItem katalog, adrHero H, string itemName);
 
 void insertLastItem(adrHero H, adrItem P);
 void deleteItemByName(adrHero H, string itemName);
 adrItem findItem(adrHero H, string itemName);
 int countItem(adrHero H);
+int countActiveItem(adrHero H);
+void showItemHero(adrHero H);
 
 void showAll(ListHero L);
 
