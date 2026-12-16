@@ -28,50 +28,42 @@ int main() {
     insertLastHero(L, aatrox);
     insertLastHero(L, jhin);
 
-    insertLastItem(garen, createElmItem("PlatedSteelCaps","Defense",true,  1200));
-    insertLastItem(garen, createElmItem("Stridebreaker","Attack",false, 3300));
-    insertLastItem(garen, createElmItem("DeadMan'sPlate","Defense",true, 2800));
-    insertLastItem(jhin,  createElmItem("TheCollector","Attack Crit",true,  3000));
-    insertLastItem(jhin,  createElmItem("BootOfDynamism","Move Speed",true,  1200));
+    insertLastHeroItem(garen, createElmItem("PlatedSteelCaps","Defense",true,  1200));
+    insertLastHeroItem(garen, createElmItem("Stridebreaker","Attack",false, 3300));
+    insertLastHeroItem(garen, createElmItem("DeadMan'sPlate","Defense",true, 2800));
+    insertLastHeroItem(jhin,  createElmItem("TheCollector","Attack Crit",true,  3000));
+    insertLastHeroItem(jhin,  createElmItem("BootOfDynamism","Move Speed",true,  1200));
 
-    int pilih;
-    string namaHero, role, tipeSerangan, namaItem;
+    int choice;
+    string heroName, role, attackType, itemName;
     adrHero H;
 
     do {
-        cout << "\n== MLL for Item in League Of Legend: Wild Rift ==" << endl;
-        cout << "1. Tambah hero" << endl;
-        cout << "2. Pasang item ke hero" << endl;
-        cout << "3. Lepas item dari hero" << endl;
-        cout << "4. Hapus hero" << endl;
-        cout << "5. Cari hero" << endl;
-        cout << "6. Tampilkan semua hero" << endl;
-        cout << "0. Keluar" << endl;
-        cout << "Pilih: ";
-        cin >> pilih;
+        showMenu();
+        cin >> choice;
         cout << endl;
 
-        if (pilih == 1) {
+        if (choice == 1) {
             cout << "Nama hero : ";
-            cin >> namaHero;
-            if (findHero(L, namaHero) != nullptr) {
+            cin >> heroName;
+            if (findHero(L, heroName) != nullptr) {
                 cout << "Hero sudah ada di list." << endl;
             } else {
                 cout << "Role      : ";
                 cin >> role;
                 cout << "Mele/Range: ";
-                cin >> tipeSerangan;
+                cin >> attackType;
 
-                adrHero baru = createElmHero(namaHero, role, tipeSerangan);
-                baru->listItem = I.first;
-                insertLastHero(L, baru);
+                adrHero newHero = createElmHero(heroName, role, attackType);
+                newHero->listItem = I.first;
+                insertLastHero(L, newHero);
                 cout << "Hero ditambahkan." << endl;
             }
 
-        } else if (pilih == 2) {
+        } else if (choice == 2) {
             cout << "Nama hero : ";
-            cin >> namaHero;
-            H = findHero(L, namaHero);
+            cin >> heroName;
+            H = findHero(L, heroName);
             if (H == nullptr) {
                 cout << "Hero tidak ditemukan." << endl;
             } else if (isFullItem(H)) {
@@ -79,18 +71,18 @@ int main() {
             } else {
                 showCatalog(I);
                 cout << "Nama item yang dipasang: ";
-                cin >> namaItem;
-                if (pasangItem(I, H, namaItem)) {
+                cin >> itemName;
+                if (equipItem(I, H, itemName)) {
                     cout << "Item berhasil dipasang." << endl;
                     cout << "Jumlah item " << H->info.heroName << " sekarang: "
                          << countItem(H) << endl;
                 }
             }
 
-        } else if (pilih == 3) {
+        } else if (choice == 3) {
             cout << "Nama hero : ";
-            cin >> namaHero;
-            H = findHero(L, namaHero);
+            cin >> heroName;
+            H = findHero(L, heroName);
             if (H == nullptr) {
                 cout << "Hero tidak ditemukan." << endl;
             } else if (isEmptyItem(H)) {
@@ -98,38 +90,28 @@ int main() {
             } else {
                 showItemHero(H);
                 cout << "Nama item yang dilepas: ";
-                cin >> namaItem;
-                deleteItemByName(H, namaItem);
+                cin >> itemName;
+                unequipItem(H, itemName);
             }
 
-        } else if (pilih == 4) {
+        } else if (choice == 4) {
             cout << "Nama hero : ";
-            cin >> namaHero;
-            deleteHeroByName(L, namaHero);
+            cin >> heroName;
+            deleteHeroByName(L, heroName);
 
-        } else if (pilih == 5) {
+        } else if (choice == 5) {
             cout << "Nama hero : ";
-            cin >> namaHero;
-            adrHero H = findHero(L, namaHero);
-            if (H == nullptr) {
-                cout << "Hero tidak ditemukan." << endl;
-            } else {
-                cout << "Ditemukan: " << H->info.heroName << " | " << H->info.role << " | " << H->info.attackType << " | "<< countItem(H) << " item" << endl;
-                if (isEmptyItem(H)) {
-                    cout << "(belum ada item)" << endl;
-                } else {
-                    showItemHero(H);
-                }
-            }
+            cin >> heroName;
+            showHeroByName(L, heroName);
 
-        } else if (pilih == 6) {
-            showAll(L);
+        } else if (choice == 6) {
+            showAllHero(L);
 
-        } else if (pilih != 0) {
+        } else if (choice != 0) {
             cout << "Menu tidak valid." << endl;
         }
 
-    } while (pilih != 0);
+    } while (choice != 0);
     cout << "Selamat tinggal!";
 
     return 0;

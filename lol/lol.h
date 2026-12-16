@@ -14,7 +14,7 @@ struct Item {
     string itemName;
     string itemType;
     bool itemPassive;
-    int harga;
+    int price;
 };
 
 struct elmHero;
@@ -45,29 +45,31 @@ struct ListItem {
 
 void createListHero(ListHero &L);
 void createListItem(ListItem &I);
-adrHero createElmHero(string name, string role, string type);
-adrItem createElmItem(string name, string itemType, bool passive, int harga);
+adrHero createElmHero(string heroName, string role, string attackType);
+adrItem createElmItem(string itemName, string itemType, bool passive, int price);
 
-bool isEmpty(ListHero L);
-bool isEmptyItem(adrHero p);
+bool isEmptyHero(ListHero L);
+bool isEmptyItem(adrHero P);
 bool isFullItem(adrHero H);
 
 void insertLastHero(ListHero &L, adrHero P);
 void deleteHeroByName(ListHero &L, string heroName);
 adrHero findHero(ListHero L, string heroName);
 
-void insertLastCatalogItem(ListItem &katalog, adrItem p);
-adrItem findCatalogItem(ListItem katalog, string itemName);
-void showCatalog(ListItem katalog);
-bool pasangItem(ListItem katalog, adrHero H, string itemName);
+void insertLastCatalogItem(ListItem &catalog, adrItem P);
+adrItem findCatalogItem(ListItem catalog, string itemName);
+void showCatalog(ListItem catalog);
+bool equipItem(ListItem catalog, adrHero H, string itemName);
 
-void insertLastItem(adrHero H, adrItem P);
-void deleteItemByName(adrHero H, string itemName);
-adrItem findItem(adrHero H, string itemName);
+void insertLastHeroItem(adrHero H, adrItem P);
+void unequipItem(adrHero H, string itemName);
+adrItem findHeroItem(adrHero H, string itemName);
 int countItem(adrHero H);
 int countActiveItem(adrHero H);
 void showItemHero(adrHero H);
 
-void showAll(ListHero L);
+void showHeroByName(ListHero L, string heroName);
+void showAllHero(ListHero L);
+void showMenu();
 
 #endif

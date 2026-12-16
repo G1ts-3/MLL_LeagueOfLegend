@@ -11,33 +11,33 @@ void createListItem(ListItem &I) {
     I.first = nullptr;
 }
 
-adrHero createElmHero(string name, string role, string type) {
+adrHero createElmHero(string heroName, string role, string attackType) {
     adrHero P = new elmHero;
-    P->info.heroName = name;
+    P->info.heroName = heroName;
     P->info.role = role;
-    P->info.attackType = type;
+    P->info.attackType = attackType;
     P->nextHero = nullptr;
     P->nextItem = nullptr;
     P->listItem = nullptr;
     return P;
 }
 
-adrItem createElmItem(string name, string itemType, bool passive, int harga) {
+adrItem createElmItem(string itemName, string itemType, bool passive, int price) {
     adrItem P = new elmItem;
-    P->info.itemName = name;
+    P->info.itemName = itemName;
     P->info.itemType = itemType;
     P->info.itemPassive = passive;
-    P->info.harga = harga;
+    P->info.price = price;
     P->next = nullptr;
     return P;
 }
 
-bool isEmpty(ListHero L) {
+bool isEmptyHero(ListHero L) {
     return L.first == nullptr;
 }
 
-bool isEmptyItem(adrHero p) {
-    return p->nextItem == nullptr;
+bool isEmptyItem(adrHero P) {
+    return P->nextItem == nullptr;
 }
 
 bool isFullItem(adrHero H) {
@@ -45,7 +45,7 @@ bool isFullItem(adrHero H) {
 }
 
 void insertLastHero(ListHero &L, adrHero P) {
-    if (isEmpty(L)) {
+    if (isEmptyHero(L)) {
         L.first = P;
     } else {
         adrHero Q = L.first;
@@ -81,57 +81,57 @@ void deleteHeroByName(ListHero &L, string heroName) {
             }
             prec->nextHero = target->nextHero;
         }
-        adrItem I = target->nextItem;
-        while (I != nullptr) {
-            adrItem hapus = I;
-            I = I->next;
-            delete hapus;
+        adrItem Q = target->nextItem;
+        while (Q != nullptr) {
+            adrItem temp = Q;
+            Q = Q->next;
+            delete temp;
         }
         delete target;
         cout << "Hero dan item-nya dihapus." << endl;
     }
 }
 
-void insertLastCatalogItem(ListItem &katalog, adrItem p) {
-    if (katalog.first == nullptr) {
-        katalog.first = p;
+void insertLastCatalogItem(ListItem &catalog, adrItem P) {
+    if (catalog.first == nullptr) {
+        catalog.first = P;
     } else {
-        adrItem q = katalog.first;
-        while (q->next != nullptr) {
-            q = q->next;
+        adrItem Q = catalog.first;
+        while (Q->next != nullptr) {
+            Q = Q->next;
         }
-        q->next = p;
+        Q->next = P;
     }
 }
 
-adrItem findCatalogItem(ListItem katalog, string itemName) {
-    adrItem q = katalog.first;
-    while (q != nullptr) {
-        if (q->info.itemName == itemName) {
-            return q;
+adrItem findCatalogItem(ListItem catalog, string itemName) {
+    adrItem Q = catalog.first;
+    while (Q != nullptr) {
+        if (Q->info.itemName == itemName) {
+            return Q;
         }
-        q = q->next;
+        Q = Q->next;
     }
     return nullptr;
 }
 
-void showCatalog(ListItem katalog) {
+void showCatalog(ListItem catalog) {
     cout << "\t\t==== LIST ITEM ====" << endl;
     cout << "Nama Item\tHarga\tPassive\tTipe" << endl;
-    adrItem q = katalog.first;
-    while (q != nullptr) {
-        cout << q->info.itemName << "\t" << q->info.harga << "G\t";
-        if (q->info.itemPassive) {
+    adrItem Q = catalog.first;
+    while (Q != nullptr) {
+        cout << Q->info.itemName << "\t" << Q->info.price << "G\t";
+        if (Q->info.itemPassive) {
             cout << "true\t";
         } else {
             cout << "false\t";
         }
-        cout << q->info.itemType << endl;
-        q = q->next;
+        cout << Q->info.itemType << endl;
+        Q = Q->next;
     }
 }
 
-void insertLastItem(adrHero H, adrItem P) {
+void insertLastHeroItem(adrHero H, adrItem P) {
     if (isFullItem(H)) {
         cout << "Slot item penuh (maks 6)." << endl;
         delete P;
@@ -148,7 +148,7 @@ void insertLastItem(adrHero H, adrItem P) {
     }
 }
 
-adrItem findItem(adrHero H, string itemName) {
+adrItem findHeroItem(adrHero H, string itemName) {
     adrItem Q = H->nextItem;
     while (Q != nullptr) {
         if (Q->info.itemName == itemName) {
@@ -159,8 +159,8 @@ adrItem findItem(adrHero H, string itemName) {
     return nullptr;
 }
 
-void deleteItemByName(adrHero H, string itemName) {
-    adrItem target = findItem(H, itemName);
+void unequipItem(adrHero H, string itemName) {
+    adrItem target = findHeroItem(H, itemName);
     if (target == nullptr) {
         cout << "Item tidak ditemukan." << endl;
     } else {
@@ -200,8 +200,8 @@ int countActiveItem(adrHero H) {
     return n;
 }
 
-bool pasangItem(ListItem katalog, adrHero H, string itemName) {
-    adrItem src = findCatalogItem(katalog, itemName);
+bool equipItem(ListItem catalog, adrHero H, string itemName) {
+    adrItem src = findCatalogItem(catalog, itemName);
     if (src == nullptr) {
         cout << "Item tidak ada di katalog." << endl;
         return false;
@@ -210,33 +210,47 @@ bool pasangItem(ListItem katalog, adrHero H, string itemName) {
         cout << "Hero sudah memiliki 1 item active (maks 1 item active)." << endl;
         return false;
     }
-    insertLastItem(H, createElmItem(src->info.itemName, src->info.itemType,
-                                    src->info.itemPassive, src->info.harga));
+    insertLastHeroItem(H, createElmItem(src->info.itemName, src->info.itemType,
+                                    src->info.itemPassive, src->info.price));
     return true;
 }
 
 void showItemHero(adrHero H) {
     cout << "\t\t==== ITEM " << H->info.heroName << " ====" << endl;
     cout << "Nama Item\tHarga\tPassive\tTipe" << endl;
-    adrItem q = H->nextItem;
-    while (q != nullptr) {
-        cout << q->info.itemName << "\t" << q->info.harga << "G\t";
-        if (q->info.itemPassive) {
+    adrItem Q = H->nextItem;
+    while (Q != nullptr) {
+        cout << Q->info.itemName << "\t" << Q->info.price << "G\t";
+        if (Q->info.itemPassive) {
             cout << "true\t";
         } else {
             cout << "false\t";
         }
-        cout << q->info.itemType << endl;
-        q = q->next;
+        cout << Q->info.itemType << endl;
+        Q = Q->next;
     }
     if (isEmptyItem(H)) {
         cout << "(belum ada item)" << endl;
     }
 }
 
+void showHeroByName(ListHero L, string heroName) {
+    adrHero H = findHero(L, heroName);
+    if (H == nullptr) {
+        cout << "Hero tidak ditemukan." << endl;
+    } else {
+        cout << "Ditemukan: " << H->info.heroName << " | " << H->info.role
+             << " | " << H->info.attackType << " | " << countItem(H) << " item" << endl;
+        if (isEmptyItem(H)) {
+            cout << "(belum ada item)" << endl;
+        } else {
+            showItemHero(H);
+        }
+    }
+}
 
-void showAll(ListHero L) {
-    if (isEmpty(L)) {
+void showAllHero(ListHero L) {
+    if (isEmptyHero(L)) {
         cout << "MLL masih kosong." << endl;
         return;
     }
@@ -251,11 +265,23 @@ void showAll(ListHero L) {
         adrItem Q = P->nextItem;
         while (Q != nullptr) {
             cout << "   - " << Q->info.itemName << " | "
-                 << Q->info.itemType << " | " << Q->info.harga << "G | passive: "
+                 << Q->info.itemType << " | " << Q->info.price << "G | passive: "
                  << (Q->info.itemPassive ? "true" : "false") << endl;
             Q = Q->next;
         }
         cout << endl;
         P = P->nextHero;
     }
+}
+
+void showMenu() {
+    cout << "\n== MLL for Item in League of Legends: Wild Rift ==" << endl;
+    cout << "1. Tambah hero" << endl;
+    cout << "2. Pasang item ke hero" << endl;
+    cout << "3. Lepas item dari hero" << endl;
+    cout << "4. Hapus hero" << endl;
+    cout << "5. Cari hero" << endl;
+    cout << "6. Tampilkan semua hero" << endl;
+    cout << "0. Keluar" << endl;
+    cout << "Pilih: ";
 }
