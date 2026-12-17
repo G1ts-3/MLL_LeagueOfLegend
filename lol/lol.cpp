@@ -3,7 +3,7 @@
 
 using namespace std;
 
-void createListHero(ListHero &L) {
+void createListChampion(ListChampion &L) {
     L.first = nullptr;
 }
 
@@ -11,12 +11,12 @@ void createListItem(ListItem &I) {
     I.first = nullptr;
 }
 
-adrHero createElmHero(string heroName, string role, string attackType) {
-    adrHero P = new elmHero;
-    P->info.heroName = heroName;
+adrChampion createElmChampion(string championName, string role, string attackType) {
+    adrChampion P = new elmChampion;
+    P->info.championName = championName;
     P->info.role = role;
     P->info.attackType = attackType;
-    P->nextHero = nullptr;
+    P->nextChampion = nullptr;
     P->nextItem = nullptr;
     P->listItem = nullptr;
     return P;
@@ -32,54 +32,54 @@ adrItem createElmItem(string itemName, string itemType, bool passive, int price)
     return P;
 }
 
-bool isEmptyHero(ListHero L) {
+bool isEmptyChampion(ListChampion L) {
     return L.first == nullptr;
 }
 
-bool isEmptyItem(adrHero P) {
+bool isEmptyItem(adrChampion P) {
     return P->nextItem == nullptr;
 }
 
-bool isFullItem(adrHero H) {
+bool isFullItem(adrChampion H) {
     return countItem(H) >= 6;
 }
 
-void insertLastHero(ListHero &L, adrHero P) {
-    if (isEmptyHero(L)) {
+void insertLastChampion(ListChampion &L, adrChampion P) {
+    if (isEmptyChampion(L)) {
         L.first = P;
     } else {
-        adrHero Q = L.first;
-        while (Q->nextHero != nullptr) {
-            Q = Q->nextHero;
+        adrChampion Q = L.first;
+        while (Q->nextChampion != nullptr) {
+            Q = Q->nextChampion;
         }
-        Q->nextHero = P;
+        Q->nextChampion = P;
     }
 }
 
-adrHero findHero(ListHero L, string heroName) {
-    adrHero P = L.first;
+adrChampion findChampion(ListChampion L, string championName) {
+    adrChampion P = L.first;
     while (P != nullptr) {
-        if (P->info.heroName == heroName) {
+        if (P->info.championName == championName) {
             return P;
         }
-        P = P->nextHero;
+        P = P->nextChampion;
     }
     return nullptr;
 }
 
-void deleteHeroByName(ListHero &L, string heroName) {
-    adrHero target = findHero(L, heroName);
+void deleteChampionByName(ListChampion &L, string championName) {
+    adrChampion target = findChampion(L, championName);
     if (target == nullptr) {
-        cout << "Hero tidak ditemukan." << endl;
+        cout << "Champion tidak ditemukan." << endl;
     } else {
         if (target == L.first) {
-            L.first = target->nextHero;
+            L.first = target->nextChampion;
         } else {
-            adrHero prec = L.first;
-            while (prec->nextHero != target) {
-                prec = prec->nextHero;
+            adrChampion prec = L.first;
+            while (prec->nextChampion != target) {
+                prec = prec->nextChampion;
             }
-            prec->nextHero = target->nextHero;
+            prec->nextChampion = target->nextChampion;
         }
         adrItem Q = target->nextItem;
         while (Q != nullptr) {
@@ -88,7 +88,7 @@ void deleteHeroByName(ListHero &L, string heroName) {
             delete temp;
         }
         delete target;
-        cout << "Hero dan item-nya dihapus." << endl;
+        cout << "Champion dan item-nya dihapus." << endl;
     }
 }
 
@@ -131,7 +131,7 @@ void showCatalog(ListItem catalog) {
     }
 }
 
-void insertLastHeroItem(adrHero H, adrItem P) {
+void insertLastChampionItem(adrChampion H, adrItem P) {
     if (isFullItem(H)) {
         cout << "Slot item penuh (maks 6)." << endl;
         delete P;
@@ -148,7 +148,7 @@ void insertLastHeroItem(adrHero H, adrItem P) {
     }
 }
 
-adrItem findHeroItem(adrHero H, string itemName) {
+adrItem findChampionItem(adrChampion H, string itemName) {
     adrItem Q = H->nextItem;
     while (Q != nullptr) {
         if (Q->info.itemName == itemName) {
@@ -159,8 +159,8 @@ adrItem findHeroItem(adrHero H, string itemName) {
     return nullptr;
 }
 
-void unequipItem(adrHero H, string itemName) {
-    adrItem target = findHeroItem(H, itemName);
+void unequipItem(adrChampion H, string itemName) {
+    adrItem target = findChampionItem(H, itemName);
     if (target == nullptr) {
         cout << "Item tidak ditemukan." << endl;
     } else {
@@ -178,7 +178,7 @@ void unequipItem(adrHero H, string itemName) {
     }
 }
 
-int countItem(adrHero H) {
+int countItem(adrChampion H) {
     int n = 0;
     adrItem Q = H->nextItem;
     while (Q != nullptr) {
@@ -188,7 +188,7 @@ int countItem(adrHero H) {
     return n;
 }
 
-int countActiveItem(adrHero H) {
+int countActiveItem(adrChampion H) {
     int n = 0;
     adrItem Q = H->nextItem;
     while (Q != nullptr) {
@@ -200,23 +200,23 @@ int countActiveItem(adrHero H) {
     return n;
 }
 
-bool equipItem(ListItem catalog, adrHero H, string itemName) {
+bool equipItem(ListItem catalog, adrChampion H, string itemName) {
     adrItem src = findCatalogItem(catalog, itemName);
     if (src == nullptr) {
         cout << "Item tidak ada di katalog." << endl;
         return false;
     }
     if (src->info.itemPassive == false && countActiveItem(H) >= 1) {
-        cout << "Hero sudah memiliki 1 item active (maks 1 item active)." << endl;
+        cout << "Champion sudah memiliki 1 item active (maks 1 item active)." << endl;
         return false;
     }
-    insertLastHeroItem(H, createElmItem(src->info.itemName, src->info.itemType,
+    insertLastChampionItem(H, createElmItem(src->info.itemName, src->info.itemType,
                                     src->info.itemPassive, src->info.price));
     return true;
 }
 
-void showItemHero(adrHero H) {
-    cout << "\t\t==== Item " << H->info.heroName << " ====" << endl;
+void showItemChampion(adrChampion H) {
+    cout << "\t\t==== Item " << H->info.championName << " ====" << endl;
     cout << "Nama Item\tHarga\tPassive\tTipe" << endl;
     adrItem Q = H->nextItem;
     while (Q != nullptr) {
@@ -234,30 +234,30 @@ void showItemHero(adrHero H) {
     }
 }
 
-void showHeroByName(ListHero L, string heroName) {
-    adrHero H = findHero(L, heroName);
+void showChampionByName(ListChampion L, string championName) {
+    adrChampion H = findChampion(L, championName);
     if (H == nullptr) {
-        cout << "Hero tidak ditemukan." << endl;
+        cout << "Champion tidak ditemukan." << endl;
     } else {
-        cout << "Ditemukan: " << H->info.heroName << " | " << H->info.role
+        cout << "Ditemukan: " << H->info.championName << " | " << H->info.role
              << " | " << H->info.attackType << " | " << countItem(H) << " item" << endl;
         if (isEmptyItem(H)) {
             cout << "(belum ada item)" << endl;
         } else {
             cout<<endl;
-            showItemHero(H);
+            showItemChampion(H);
         }
     }
 }
 
-void showAllHero(ListHero L) {
-    if (isEmptyHero(L)) {
+void showAllChampion(ListChampion L) {
+    if (isEmptyChampion(L)) {
         cout << "MLL masih kosong." << endl;
         return;
     }
-    adrHero P = L.first;
+    adrChampion P = L.first;
     while (P != nullptr) {
-        cout << "Hero : " << P->info.heroName << " | "
+        cout << "Champion : " << P->info.championName << " | "
              << P->info.role << " | " << P->info.attackType << endl;
 
         if (isEmptyItem(P)) {
@@ -271,18 +271,18 @@ void showAllHero(ListHero L) {
             Q = Q->next;
         }
         cout << endl;
-        P = P->nextHero;
+        P = P->nextChampion;
     }
 }
 
 void showMenu() {
     cout << "\n== MLL for Item in League of Legends: Wild Rift ==" << endl;
-    cout << "1. Tambah hero" << endl;
-    cout << "2. Pasang item ke hero" << endl;
-    cout << "3. Lepas item dari hero" << endl;
-    cout << "4. Hapus hero" << endl;
-    cout << "5. Cari hero" << endl;
-    cout << "6. Tampilkan semua hero" << endl;
+    cout << "1. Tambah champion" << endl;
+    cout << "2. Pasang item ke champion" << endl;
+    cout << "3. Lepas item dari champion" << endl;
+    cout << "4. Hapus champion" << endl;
+    cout << "5. Cari champion" << endl;
+    cout << "6. Tampilkan semua champion" << endl;
     cout << "0. Keluar" << endl;
     cout << "Pilih: ";
 }

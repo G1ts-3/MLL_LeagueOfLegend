@@ -4,8 +4,8 @@
 #include <iostream>
 using namespace std;
 
-struct Hero {
-    string heroName;
+struct Champion {
+    string championName;
     string role;
     string attackType;
 };
@@ -17,10 +17,10 @@ struct Item {
     int price;
 };
 
-struct elmHero;
+struct elmChampion;
 struct elmItem;
 
-typedef elmHero *adrHero;
+typedef elmChampion *adrChampion;
 typedef elmItem *adrItem;
 
 struct elmItem {
@@ -28,48 +28,48 @@ struct elmItem {
     adrItem next;
 };
 
-struct elmHero {
-    Hero info;
-    adrHero nextHero;
+struct elmChampion {
+    Champion info;
+    adrChampion nextChampion;
     adrItem nextItem;
     adrItem listItem;
 };
 
-struct ListHero {
-    adrHero first;
+struct ListChampion {
+    adrChampion first;
 };
 
 struct ListItem {
     adrItem first;
 };
 
-void createListHero(ListHero &L);
+void createListChampion(ListChampion &L);
 void createListItem(ListItem &I);
-adrHero createElmHero(string heroName, string role, string attackType);
+adrChampion createElmChampion(string championName, string role, string attackType);
 adrItem createElmItem(string itemName, string itemType, bool passive, int price);
 
-bool isEmptyHero(ListHero L);
-bool isEmptyItem(adrHero P);
-bool isFullItem(adrHero H);
+bool isEmptyChampion(ListChampion L);
+bool isEmptyItem(adrChampion P);
+bool isFullItem(adrChampion H);
 
-void insertLastHero(ListHero &L, adrHero P);
-void deleteHeroByName(ListHero &L, string heroName);
-adrHero findHero(ListHero L, string heroName);
+void insertLastChampion(ListChampion &L, adrChampion P);
+void deleteChampionByName(ListChampion &L, string championName);
+adrChampion findChampion(ListChampion L, string championName);
 
 void insertLastCatalogItem(ListItem &catalog, adrItem P);
 adrItem findCatalogItem(ListItem catalog, string itemName);
 void showCatalog(ListItem catalog);
-bool equipItem(ListItem catalog, adrHero H, string itemName);
+bool equipItem(ListItem catalog, adrChampion H, string itemName);
 
-void insertLastHeroItem(adrHero H, adrItem P);
-void unequipItem(adrHero H, string itemName);
-adrItem findHeroItem(adrHero H, string itemName);
-int countItem(adrHero H);
-int countActiveItem(adrHero H);
-void showItemHero(adrHero H);
+void insertLastChampionItem(adrChampion H, adrItem P);
+void unequipItem(adrChampion H, string itemName);
+adrItem findChampionItem(adrChampion H, string itemName);
+int countItem(adrChampion H);
+int countActiveItem(adrChampion H);
+void showItemChampion(adrChampion H);
 
-void showHeroByName(ListHero L, string heroName);
-void showAllHero(ListHero L);
+void showChampionByName(ListChampion L, string championName);
+void showAllChampion(ListChampion L);
 void showMenu();
 
 #endif
