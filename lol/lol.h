@@ -66,6 +66,7 @@ void unequipItem(adrChampion H, string itemName);
 adrItem findChampionItem(adrChampion H, string itemName);
 int countItem(adrChampion H);
 int countActiveItem(adrChampion H);
+int totalPrice(adrChampion H);
 void showItemChampion(adrChampion H);
 
 void showChampionByName(ListChampion L, string championName);

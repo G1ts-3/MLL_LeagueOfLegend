@@ -200,6 +200,16 @@ int countActiveItem(adrChampion H) {
     return n;
 }
 
+int totalPrice(adrChampion H) {
+    int total = 0;
+    adrItem Q = H->nextItem;
+    while (Q != nullptr) {
+        total = total + Q->info.price;
+        Q = Q->next;
+    }
+    return total;
+}
+
 bool equipItem(ListItem catalog, adrChampion H, string itemName) {
     adrItem src = findCatalogItem(catalog, itemName);
     if (src == nullptr) {
@@ -231,6 +241,8 @@ void showItemChampion(adrChampion H) {
     }
     if (isEmptyItem(H)) {
         cout << "(belum ada item)" << endl;
+    } else {
+        cout << "Total harga preset: " << totalPrice(H) << "G" << endl;
     }
 }
 
@@ -269,6 +281,9 @@ void showAllChampion(ListChampion L) {
                  << Q->info.itemType << " | " << Q->info.price << "G | passive: "
                  << (Q->info.itemPassive ? "true" : "false") << endl;
             Q = Q->next;
+        }
+        if (!isEmptyItem(P)) {
+            cout << "   Total harga preset: " << totalPrice(P) << "G" << endl;
         }
         cout << endl;
         P = P->nextChampion;
